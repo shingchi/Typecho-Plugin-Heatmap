@@ -1,0 +1,12 @@
+{
+  "name": "typecho-heatmap",
+  "private": true,
+  "scripts": {
+    "build:js": "esbuild src/tooltip.js --minify --outfile=assets/tooltip.js",
+    "build:css": "esbuild src/style.css --bundle --minify --outfile=assets/heatmap.css",
+    "build": "pnpm build:js && pnpm build:css"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7"
+  }
+}

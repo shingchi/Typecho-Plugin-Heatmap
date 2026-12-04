@@ -1,0 +1,159 @@
+.heatmap {
+  --hm-text: #666d68;
+  --hm-border: #dedfd9;
+
+  /* 无文章日期 */
+  --hm-empty: #EBEDF0;
+
+  --hm-tooltip-bg: #fbfaf7;
+  --hm-tooltip-text: #454a46;
+  --hm-tooltip-date: #777e78;
+  --hm-tooltip-border: rgba(100, 110, 100, .16);
+
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  margin-bottom: 1em;
+  /* padding: 4px 0 0; */
+  border: 1px solid var(--hm-border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* 只有 SVG 所在区域负责横向滚动 */
+.heatmap-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+
+.heatmap-svg {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heatmap-svg:focus,
+.heatmap-svg:focus-visible {
+  outline: none !important;
+}
+
+.heatmap-svg text {
+  fill: var(--hm-text);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.hm-month,
+.hm-weekday,
+.hm-total,
+.hm-legend-label {
+  dominant-baseline: middle;
+}
+
+.hm-month {
+  text-anchor: start;
+}
+
+.hm-weekday {
+  text-anchor: end;
+}
+
+.hm-total {
+  text-anchor: start;
+}
+
+.hm-legend-label {
+  text-anchor: start;
+}
+
+.hm-legend-more {
+  text-anchor: end;
+}
+
+.hm-cell,
+.hm-legend-cell {
+  stroke: none;
+}
+
+/* 无文章日期：固定中性灰色 */
+.hm-empty {
+  fill: var(--hm-empty);
+}
+
+/* 四级文章数量颜色 */
+.hm-level-0 {
+  fill: var(--hm-level-0);
+}
+
+.hm-level-1 {
+  fill: var(--hm-level-1);
+}
+
+.hm-level-2 {
+  fill: var(--hm-level-2);
+}
+
+.hm-level-3 {
+  fill: var(--hm-level-3);
+}
+
+/* 日期范围以外的占位方块 */
+.hm-out {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
+/* 有文章的日期方块显示可点击光标 */
+.hm-cell[data-count]:not([data-count="0"]):not(.hm-out) {
+  cursor: pointer;
+}
+
+/* 日期方块悬停效果 */
+.hm-cell[data-count]:not([data-count="0"]):not(.hm-out):hover {
+  stroke: var(--hm-text);
+  stroke-width: 1;
+}
+
+/* 日期方块获得普通焦点时不显示浏览器默认轮廓 */
+.hm-cell:focus {
+  outline: none;
+}
+
+/* 键盘访问时保留清晰的焦点反馈 */
+.hm-cell:focus-visible {
+  outline: none;
+  stroke: var(--hm-focus);
+  stroke-width: 1.5;
+  paint-order: stroke;
+}
+
+/* 暗色模式 */
+html[data-theme="dark"] .heatmap,
+body[data-theme="dark"] .heatmap,
+html.dark .heatmap,
+body.dark .heatmap,
+.dark .heatmap {
+  --hm-text: #a5aaa4;
+  --hm-border: #3a403b;
+  --hm-focus: #a1b69a;
+
+  --hm-empty: #3A403B;
+
+  --hm-tooltip-bg: #292e2a;
+  --hm-tooltip-text: #e4e6e1;
+  --hm-tooltip-date: #a5aaa4;
+  --hm-tooltip-border: rgba(190, 200, 190, .14);
+}
