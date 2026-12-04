@@ -151,7 +151,7 @@ class Plugin implements PluginInterface
         $html = '';
 
         foreach ($colors as $color) {
-            $html .= '<span style="display:inline-block;width:10px;height:10px;background:'
+            $html .= '<span style="display:inline-block;width:10px;height:10px;margin-right:0;background:'
                 . $color . ';"></span>';
         }
 
