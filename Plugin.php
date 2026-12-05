@@ -17,7 +17,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
  *
  * @package  Heatmap
  * @author   shingchi
- * @version  2.1.0
+ * @version  3.0.0
  * @link     https://github.com/shingchi/Typecho-Plugin-Heatmap
  */
 class Plugin implements PluginInterface
