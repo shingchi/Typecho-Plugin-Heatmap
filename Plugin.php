@@ -89,7 +89,7 @@ class Plugin implements PluginInterface
                 'en' => '英文 (Jan / Mon)',
                 'zh' => '中文 (一月 / 一)',
             ],
-            'en',
+            'zh',
             '标签语言',
             '月份与星期标签的显示语言'
         );
@@ -117,16 +117,38 @@ class Plugin implements PluginInterface
         );
         $form->addInput($showWeekdays);
 
-        $showLegend = new Checkbox(
-            'showLegend',
+        $showTotal = new Checkbox(
+            'showTotal',
             [
-                '1' => '显示图例',
+                '1' => '显示文章总数',
             ],
             ['1'],
-            '底部图例',
-            '控制底部文章总数和颜色等级图例的显示。'
+            '文章总数',
+            '控制底部统计文字的显示。'
         );
-        $form->addInput($showLegend);
+        $form->addInput($showTotal);
+
+        $showColorScale = new Checkbox(
+            'showColorScale',
+            [
+                '1' => '显示颜色等级',
+            ],
+            ['1'],
+            '颜色等级',
+            '控制底部颜色等级方块的显示。'
+        );
+        $form->addInput($showColorScale);
+
+        $showLegendLabels = new Checkbox(
+            'showLegendLabels',
+            [
+                '1' => '显示「少 / 多」文字',
+            ],
+            ['1'],
+            '图例文字',
+            '控制颜色等级两侧辅助文字的显示。'
+        );
+        $form->addInput($showLegendLabels);
     }
 
     private static function getPaletteHtml(array $colors): string

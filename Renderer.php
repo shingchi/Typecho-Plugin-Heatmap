@@ -119,33 +119,58 @@ class Renderer
         return $html . '</div>';
     }
 
+    /**
+     * 渲染底部统计与颜色图例。
+     *
+     * 文章总数、颜色等级和图例文字分别控制。
+     * 三项全部关闭时不输出底部区域。
+     */
     public static function renderLegend(
         array $colors,
         string $labelLang,
-        string $totalLabel
+        string $totalLabel,
+        bool $showTotal,
+        bool $showColorScale,
+        bool $showLegendLabels
     ): string {
+        if (!$showTotal && !$showColorScale) {
+            return '';
+        }
+
         $less = $labelLang === 'zh' ? '少' : 'Less';
         $more = $labelLang === 'zh' ? '多' : 'More';
 
         $html = '<div class="hm-legend">';
 
-        if ($totalLabel !== '') {
+        if ($showTotal && $totalLabel !== '') {
             $html .= '<span class="hm-total">'
                 . self::escape($totalLabel) . '</span>';
         }
 
-        $html .= '<div class="hm-legend-scale">'
-            . '<span class="hm-legend-label">' . self::escape($less) . '</span>'
-            . '<span class="hm-legend-cell hm-empty" aria-hidden="true"></span>';
+        if ($showColorScale) {
+            $html .= '<div class="hm-legend-scale">';
 
-        foreach ($colors as $index => $color) {
-            $html .= '<span class="hm-legend-cell hm-level-' . $index
-                . '" aria-hidden="true"></span>';
+            if ($showLegendLabels) {
+                $html .= '<span class="hm-legend-label">'
+                    . self::escape($less) . '</span>';
+            }
+
+            $html .= '<span class="hm-legend-cell hm-empty" aria-hidden="true"></span>';
+
+            foreach ($colors as $index => $color) {
+                $html .= '<span class="hm-legend-cell hm-level-' . $index
+                    . '" aria-hidden="true"></span>';
+            }
+
+            if ($showLegendLabels) {
+                $html .= '<span class="hm-legend-label">'
+                    . self::escape($more) . '</span>';
+            }
+
+            $html .= '</div>';
         }
 
-        $html .= '<span class="hm-legend-label">'
-            . self::escape($more) . '</span>'
-            . '</div></div>';
+        $html .= '</div>';
 
         return $html;
     }
@@ -163,7 +188,7 @@ class Renderer
         $labelLang = (string)$settings['labelLang'];
         $colors = array_values($settings['colors'] ?? []);
 
-        // 配色配置异常时使用默认五级配色，避免未定义索引。
+        // 配色配置异常时使用默认配色，避免未定义索引。
         if ($colors === []) {
             $colors = Plugin::getPalettes()['green'] ?? [
                 '#EFF0E9', '#D4DCCB', '#B4C2A8', '#91A584', '#6F896D',
@@ -173,7 +198,10 @@ class Renderer
         // 读取后台显示选项，默认保持全部显示。
         $showMonths = (bool)($settings['showMonths'] ?? true);
         $showWeekdays = (bool)($settings['showWeekdays'] ?? true);
-        $showLegend = (bool)($settings['showLegend'] ?? true);
+
+        $showTotal = (bool)($settings['showTotal'] ?? true);
+        $showColorScale = (bool)($settings['showColorScale'] ?? true);
+        $showLegendLabels = (bool)($settings['showLegendLabels'] ?? true);
 
         $colorCount = count($colors);
         $rangeStart = (int)$dateRange['rangeStart'];
@@ -216,9 +244,14 @@ class Renderer
             (int)$stats['totalCount']
         );
 
-        $legendHtml = $showLegend
-            ? self::renderLegend($colors, $labelLang, $totalLabel)
-            : '';
+        $legendHtml = self::renderLegend(
+            $colors,
+            $labelLang,
+            $totalLabel,
+            $showTotal,
+            $showColorScale,
+            $showLegendLabels
+        );
 
         $uid = 'hm' . substr(md5(uniqid('', true)), 0, 8);
         $styleParts = ['--hm-weeks:' . $weekCount];

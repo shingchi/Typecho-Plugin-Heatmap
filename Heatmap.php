@@ -120,14 +120,25 @@ class Heatmap
             'colorScheme' => $colorScheme,
             'labelLang' => $labelLang,
             'colors' => Plugin::getPalettes()[$colorScheme],
+
             'showMonths' => self::isSettingEnabled(
                 $options->showMonths ?? null
             ),
+
             'showWeekdays' => self::isSettingEnabled(
                 $options->showWeekdays ?? null
             ),
-            'showLegend' => self::isSettingEnabled(
-                $options->showLegend ?? null
+
+            'showTotal' => self::isSettingEnabled(
+                $options->showTotal ?? null
+            ),
+
+            'showColorScale' => self::isSettingEnabled(
+                $options->showColorScale ?? null
+            ),
+
+            'showLegendLabels' => self::isSettingEnabled(
+                $options->showLegendLabels ?? null
             ),
         ];
     }
@@ -334,7 +345,7 @@ class Heatmap
     }
 
     /**
-     * 组织统计数据并交给 SVG 渲染器输出。
+     * 组织统计数据并交给 HTML 渲染器输出。
      */
     public static function render(
         ?int $timeRange = null,
