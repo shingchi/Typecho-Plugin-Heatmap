@@ -50,7 +50,6 @@ class Plugin implements PluginInterface
                 'year' => '最近一年',
                 'halfYear' => '最近半年',
                 'month' => '最近一个月',
-                'week' => '最近一个星期',
                 'custom' => '自定义天数',
             ],
             'year',

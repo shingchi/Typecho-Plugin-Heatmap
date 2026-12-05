@@ -1,97 +1,66 @@
-/* Tooltip 主体 */
 .heatmap-tooltip {
-  display: none;
-  position: fixed;
-  z-index: 999999;
-
-  width: max-content;
-  min-width: 0;
-  max-width: min(320px, calc(100vw - 16px));
-  max-height: calc(100vh - 16px);
-
-  padding: 7px 10px;
-  border: 1px solid var(--hm-tooltip-border);
-  border-radius: 6px;
-
-  background: var(--hm-tooltip-bg);
-  color: var(--hm-tooltip-text);
-
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
-
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Helvetica, Arial, sans-serif;
-
-  font-size: 12px;
-  line-height: 1.5;
-
-  box-sizing: border-box;
-
-  /*
-  * 内容过长时在 Tooltip 内部处理，
-  * 不允许内容撑破提示框。
-  */
-  overflow-x: hidden;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-  word-break: normal;
-
-  pointer-events: auto;
+    display: none;
+    position: fixed;
+    z-index: 999999;
+    width: max-content;
+    min-width: 0;
+    max-width: min(320px, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    padding: 7px 10px;
+    border: 1px solid var(--hm-tooltip-border, rgba(100, 110, 100, .16));
+    border-radius: 6px;
+    background: var(--hm-tooltip-bg, #fbfaf7);
+    color: var(--hm-tooltip-text, #454a46);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    pointer-events: auto;
 }
 
-.heatmap-tooltip.is-visible {
-  display: block;
-}
+.heatmap-tooltip.is-visible { display: block; }
 
-/* 日期与文章数量摘要 */
 .heatmap-tooltip .hm-summary {
-  margin: 0;
-  padding: 0;
-
-  color: var(--hm-tooltip-text);
-
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-
-  white-space: normal;
+    margin: 0;
+    padding: 0;
+    color: var(--hm-tooltip-text, #454a46);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: normal;
 }
 
-/* 文章列表 */
 .heatmap-tooltip ul {
-  display: block;
-
-  margin: 6px 0 0;
-  padding: 6px 0 0;
-
-  border-top: 1px solid var(--hm-tooltip-border);
-
-  list-style: none;
+    display: block;
+    margin: 6px 0 0;
+    padding: 6px 0 0;
+    border-top: 1px solid var(--hm-tooltip-border, rgba(100, 110, 100, .16));
+    list-style: none;
 }
 
 .heatmap-tooltip li {
-  display: block;
-
-  margin: 0;
-  padding: 2px 0;
-
-  font-size: 13px;
-  line-height: 1.5;
-
-  list-style: none;
+    display: block;
+    margin: 0;
+    padding: 2px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    list-style: none;
 }
 
-/* 文章链接 */
 .heatmap-tooltip a {
-  display: inline;
-
-  color: inherit;
-  text-decoration: none;
-
-  overflow-wrap: anywhere;
-  word-break: normal;
+    display: inline;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 .heatmap-tooltip a:hover {
-  color: var(--hm-focus);
-  text-decoration: none;
+    color: var(--hm-focus, #6f896d);
+    text-decoration: none;
 }

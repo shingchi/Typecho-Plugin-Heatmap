@@ -34,7 +34,6 @@ class Heatmap
             'year' => 364,
             'halfYear' => 181,
             'month' => 29,
-            'week' => 6,
         ];
 
         if (isset($presets[$preset])) {
@@ -314,14 +313,8 @@ class Heatmap
                 $prefix = '近半年，';
             } elseif ($timeRange === 29) {
                 $prefix = '近一个月，';
-            } elseif ($timeRange === 6) {
-                $prefix = '近一周，';
-            } elseif ($timeRange < 98) {
-                return '';
             } else {
-                $prefix = $timeRange < 148
-                    ? ''
-                    : '近 ' . ($timeRange + 1) . ' 天，';
+                $prefix = '近 ' . ($timeRange + 1) . ' 天，';
             }
 
             return $prefix . '共 ' . $totalCount . ' 篇';
@@ -333,14 +326,8 @@ class Heatmap
             $prefix = 'The past half year, ';
         } elseif ($timeRange === 29) {
             $prefix = 'The past month, ';
-        } elseif ($timeRange === 6) {
-            $prefix = 'The past week, ';
-        } elseif ($timeRange < 98) {
-            return '';
         } else {
-            $prefix = $timeRange < 148
-                ? ''
-                : 'The past ' . ($timeRange + 1) . ' days, ';
+            $prefix = 'The past ' . ($timeRange + 1) . ' days, ';
         }
 
         return $prefix . $totalCount . ' articles';

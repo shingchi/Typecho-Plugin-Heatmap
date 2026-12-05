@@ -1,159 +1,208 @@
+
 .heatmap {
-  --hm-text: #666d68;
-  --hm-border: #dedfd9;
+    --hm-cell-size: 10px;
+    --hm-cell-gap: 3px;
+    --hm-label-gap: 5px;
 
-  /* 无文章日期 */
-  --hm-empty: #EBEDF0;
+    --hm-text: #666d68;
+    --hm-border: #dedfd9;
+    --hm-empty: #F0F1F2;
 
-  --hm-tooltip-bg: #fbfaf7;
-  --hm-tooltip-text: #454a46;
-  --hm-tooltip-date: #777e78;
-  --hm-tooltip-border: rgba(100, 110, 100, .16);
+    --hm-tooltip-bg: #fbfaf7;
+    --hm-tooltip-text: #454a46;
+    --hm-tooltip-date: #777e78;
+    --hm-tooltip-border: rgba(100, 110, 100, .16);
 
-  position: relative;
-  display: inline-block;
-  vertical-align: top;
-  max-width: 100%;
-  margin-bottom: 1em;
-  /* padding: 4px 0 0; */
-  border: 1px solid var(--hm-border);
-  border-radius: 6px;
-  box-sizing: border-box;
-  overflow: visible;
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 1em;
+    padding: 12px 16px;
+    border: 1px solid var(--hm-border);
+    border-radius: 6px;
+    box-sizing: border-box;
+    vertical-align: top;
+    color: var(--hm-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
-/* 只有 SVG 所在区域负责横向滚动 */
-.heatmap-scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  box-sizing: border-box;
+.hm-layout {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: var(--hm-label-gap);
+    row-gap: 0;
+    width: max-content;
 }
 
-.heatmap-svg {
-  display: block;
-  flex: 0 0 auto;
-  width: auto;
-  height: auto;
-  max-width: none;
-  overflow: visible;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Helvetica, Arial, sans-serif;
-
-  outline: none !important;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.heatmap-svg:focus,
-.heatmap-svg:focus-visible {
-  outline: none !important;
-}
-
-.heatmap-svg text {
-  fill: var(--hm-text);
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.hm-month,
-.hm-weekday,
-.hm-total,
-.hm-legend-label {
-  dominant-baseline: middle;
+.hm-months {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(var(--hm-weeks), var(--hm-cell-size));
+    column-gap: var(--hm-cell-gap);
+    height: 12px;
+    margin-bottom: 4px;
 }
 
 .hm-month {
-  text-anchor: start;
+    display: block;
+    min-width: 0;
+    overflow: visible;
+    color: var(--hm-text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 12px;
+    white-space: nowrap;
+}
+
+.hm-weekdays {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: repeat(7, var(--hm-cell-size));
+    row-gap: var(--hm-cell-gap);
+    width: max-content;
 }
 
 .hm-weekday {
-  text-anchor: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--hm-text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.hm-grid {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--hm-weeks), var(--hm-cell-size));
+    grid-template-rows: repeat(7, var(--hm-cell-size));
+    column-gap: var(--hm-cell-gap);
+    row-gap: var(--hm-cell-gap);
+}
+
+.hm-cell {
+    grid-column: var(--hm-week);
+    grid-row: var(--hm-day);
+    display: block;
+    width: var(--hm-cell-size);
+    height: var(--hm-cell-size);
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    box-sizing: border-box;
+}
+
+.hm-empty {
+    background: var(--hm-empty);
+}
+
+.hm-level-0 { background: var(--hm-level-0); }
+.hm-level-1 { background: var(--hm-level-1); }
+.hm-level-2 { background: var(--hm-level-2); }
+.hm-level-3 { background: var(--hm-level-3); }
+.hm-level-4 { background: var(--hm-level-4); }
+
+.hm-out {
+    background: transparent;
+    pointer-events: none;
+}
+
+.hm-cell[data-date] {
+    cursor: default;
+}
+
+.hm-cell[data-count]:not([data-count="0"]) {
+    cursor: pointer;
+}
+
+.hm-cell[data-count]:hover {
+    outline: 1px solid var(--hm-text);
+    outline-offset: 0;
+}
+
+.hm-cell:focus { outline: none; }
+
+.hm-cell:focus-visible {
+    outline: 1.5px solid var(--hm-focus);
+    outline-offset: 1px;
+}
+
+.hm-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 24px;
+    padding: 8px 10px 0;
+    box-sizing: border-box;
 }
 
 .hm-total {
-  text-anchor: start;
+    color: var(--hm-text);
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.hm-legend-scale {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
 }
 
 .hm-legend-label {
-  text-anchor: start;
+    color: var(--hm-text);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
 }
 
-.hm-legend-more {
-  text-anchor: end;
-}
-
-.hm-cell,
 .hm-legend-cell {
-  stroke: none;
+    display: block;
+    flex: 0 0 var(--hm-cell-size);
+    width: var(--hm-cell-size);
+    height: var(--hm-cell-size);
+    border-radius: 2px;
 }
 
-/* 无文章日期：固定中性灰色 */
-.hm-empty {
-  fill: var(--hm-empty);
-}
-
-/* 四级文章数量颜色 */
-.hm-level-0 {
-  fill: var(--hm-level-0);
-}
-
-.hm-level-1 {
-  fill: var(--hm-level-1);
-}
-
-.hm-level-2 {
-  fill: var(--hm-level-2);
-}
-
-.hm-level-3 {
-  fill: var(--hm-level-3);
-}
-
-/* 日期范围以外的占位方块 */
-.hm-out {
-  fill: none;
-  stroke: none;
-  pointer-events: none;
-}
-
-/* 有文章的日期方块显示可点击光标 */
-.hm-cell[data-count]:not([data-count="0"]):not(.hm-out) {
-  cursor: pointer;
-}
-
-/* 日期方块悬停效果 */
-.hm-cell[data-count]:not([data-count="0"]):not(.hm-out):hover {
-  stroke: var(--hm-text);
-  stroke-width: 1;
-}
-
-/* 日期方块获得普通焦点时不显示浏览器默认轮廓 */
-.hm-cell:focus {
-  outline: none;
-}
-
-/* 键盘访问时保留清晰的焦点反馈 */
-.hm-cell:focus-visible {
-  outline: none;
-  stroke: var(--hm-focus);
-  stroke-width: 1.5;
-  paint-order: stroke;
-}
-
-/* 暗色模式 */
 html[data-theme="dark"] .heatmap,
 body[data-theme="dark"] .heatmap,
 html.dark .heatmap,
 body.dark .heatmap,
 .dark .heatmap {
-  --hm-text: #a5aaa4;
-  --hm-border: #3a403b;
-  --hm-focus: #a1b69a;
-
-  --hm-empty: #3A403B;
-
-  --hm-tooltip-bg: #292e2a;
-  --hm-tooltip-text: #e4e6e1;
-  --hm-tooltip-date: #a5aaa4;
-  --hm-tooltip-border: rgba(190, 200, 190, .14);
+    --hm-text: #a5aaa4;
+    --hm-border: #3a403b;
+    --hm-empty: #3A403B;
+    --hm-focus: #a1b69a;
+    --hm-tooltip-bg: #292e2a;
+    --hm-tooltip-text: #e4e6e1;
+    --hm-tooltip-date: #a5aaa4;
+    --hm-tooltip-border: rgba(190, 200, 190, .14);
 }
+
+/* 隐藏月份标签：星期和日期网格上移一行 */
+.hm-no-months .hm-weekdays,
+.hm-no-months .hm-grid {
+    grid-row: 1;
+}
+
+/* 隐藏星期标签：月份和日期网格使用第一列 */
+.hm-no-weekdays {
+    grid-template-columns: max-content;
+    column-gap: 0;
+}
+
+.hm-no-weekdays .hm-months,
+.hm-no-weekdays .hm-grid {
+    grid-column: 1;
+}
+
